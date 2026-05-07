@@ -1,63 +1,63 @@
 <?php
 /**
- * WPSeed Notification Center
+ * TwitchPress Pro Notification Center
  *
- * @package WPSeed/Admin
+ * @package TwitchPressPro/Admin
  * @version 1.2.0
  */
 
 if (!defined('ABSPATH')) exit;
 
 // Enqueue assets
-wp_enqueue_style('wpseed-notification-center', WPSeed()->plugin_url() . '/assets/css/notification-center.css', array(), WPSEED_VERSION);
-wp_enqueue_script('wpseed-notification-center', WPSeed()->plugin_url() . '/assets/js/notification-center.js', array('jquery'), WPSEED_VERSION, true);
+wp_enqueue_style('twitchpresspro-notification-center', TwitchPressPro()->plugin_url() . '/assets/css/notification-center.css', array(), TWITCHPRESSPRO_VERSION);
+wp_enqueue_script('twitchpresspro-notification-center', TwitchPressPro()->plugin_url() . '/assets/js/notification-center.js', array('jquery'), TWITCHPRESSPRO_VERSION, true);
 
 // Handle actions
 if (isset($_POST['notification_action'])) {
-    check_admin_referer('wpseed_notification_action');
+    check_admin_referer('twitchpresspro_notification_action');
     
     $action = sanitize_text_field(wp_unslash($_POST['notification_action']));
-    $wpseed_notification_id = isset($_POST['notification_id']) ? intval($_POST['notification_id']) : 0;
+    $twitchpresspro_notification_id = isset($_POST['notification_id']) ? intval($_POST['notification_id']) : 0;
     
     switch ($action) {
         case 'mark_read':
-            WPSeed_Notifications::mark_as_read($wpseed_notification_id);
+            TwitchPressPro_Notifications::mark_as_read($twitchpresspro_notification_id);
             break;
         case 'snooze':
-                $wpseed_duration = isset($_POST['snooze_duration']) ? intval($_POST['snooze_duration']) : 3600;
-                WPSeed_Notifications::snooze_notification($wpseed_notification_id, $wpseed_duration);
+                $twitchpresspro_duration = isset($_POST['snooze_duration']) ? intval($_POST['snooze_duration']) : 3600;
+                TwitchPressPro_Notifications::snooze_notification($twitchpresspro_notification_id, $twitchpresspro_duration);
             break;
         case 'delete':
-            WPSeed_Notifications::delete_notification($wpseed_notification_id);
+            TwitchPressPro_Notifications::delete_notification($twitchpresspro_notification_id);
             break;
         case 'mark_all_read':
-            WPSeed_Notifications::mark_all_read(get_current_user_id());
+            TwitchPressPro_Notifications::mark_all_read(get_current_user_id());
             break;
     }
     
-    wp_safe_redirect(admin_url('admin.php?page=wpseed-notifications'));
+    wp_safe_redirect(admin_url('admin.php?page=twitchpresspro-notifications'));
     exit;
 }
 
-$wpseed_user_id = get_current_user_id();
+ $twitchpresspro_user_id = get_current_user_id();
 $filter = isset($_GET['filter']) ? sanitize_text_field(wp_unslash($_GET['filter'])) : 'all';
 
-$wpseed_args = array('limit' => 50);
+$twitchpresspro_args = array('limit' => 50);
 if ($filter === 'unread') {
-    $wpseed_args['is_read'] = 0;
+    $twitchpresspro_args['is_read'] = 0;
 }
 
-$notifications = WPSeed_Notifications::get_notifications($wpseed_user_id, $wpseed_args);
-$wpseed_unread_count = WPSeed_Notifications::get_unread_count($wpseed_user_id);
+$notifications = TwitchPressPro_Notifications::get_notifications($twitchpresspro_user_id, $twitchpresspro_args);
+$twitchpresspro_unread_count = TwitchPressPro_Notifications::get_unread_count($twitchpresspro_user_id);
 ?>
 
-<div class="wrap wpseed-notification-center">
-    <h1><?php esc_html_e('Notification Center', 'wpseed'); ?></h1>
+<div class="wrap twitchpresspro-notification-center">
+    <h1><?php esc_html_e('Notification Center', 'twitchpress-pro'); ?></h1>
     
     <div class="notification-header" style="display: flex; justify-content: space-between; align-items: center; margin: 20px 0;">
         <div class="notification-filters">
-            <a href="<?php echo esc_url( admin_url('admin.php?page=wpseed-notifications') ); ?>" 
-               class="button <?php echo $filter === 'all' ? 'button-primary' : ''; ?>">
+                <a href="<?php echo esc_url( admin_url('admin.php?page=twitchpresspro-notifications') ); ?>" 
+                    class="button <?php echo $filter === 'all' ? 'button-primary' : ''; ?>">
                 <?php esc_html_e('All', 'wpseed'); ?> (<?php echo absint( count($notifications) ); ?>)
             </a>
             <a href="<?php echo esc_url( admin_url('admin.php?page=wpseed-notifications&filter=unread') ); ?>" 

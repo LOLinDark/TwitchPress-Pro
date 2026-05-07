@@ -1,10 +1,10 @@
 <?php
 /**
- * WPSeed Architecture Mapper
+ * TwitchPress Pro Architecture Mapper
  * 
  * Visual guide to plugin structure for developers and AI
  * 
- * @package WPSeed/Development
+ * @package TwitchPressPro/Development
  * @version 1.0.0
  */
 
@@ -12,7 +12,7 @@ if (!defined('ABSPATH')) {
     exit;
 }
 
-class WPSeed_Architecture_Mapper {
+class TwitchPressPro_Architecture_Mapper {
     
     public static function get_architecture_map() {
         return array(
@@ -27,7 +27,7 @@ class WPSeed_Architecture_Mapper {
                         'description' => 'Centralized asset loading with metadata tracking',
                         'children' => array(
                             'asset_manager' => array(
-                                'name' => 'WPSeed_Asset_Manager',
+                                'name' => 'TwitchPressPro_Asset_Manager',
                                 'type' => 'class',
                                 'file' => 'includes/classes/asset-manager.php',
                                 'methods' => array('enqueue_assets', 'get_all_assets', 'asset_exists', 'get_missing_assets'),
@@ -55,14 +55,14 @@ class WPSeed_Architecture_Mapper {
                         'description' => 'Multi-provider AI assistant with usage tracking',
                         'children' => array(
                             'ai_assistant' => array(
-                                'name' => 'WPSeed_AI_Assistant',
+                                'name' => 'TwitchPressPro_AI_Assistant',
                                 'type' => 'class',
                                 'file' => 'includes/ai-system/ai-assistant.php',
                                 'methods' => array('process_request', 'get_conversation_history'),
                                 'purpose' => 'Main AI interface for code generation and debugging'
                             ),
                             'provider_factory' => array(
-                                'name' => 'WPSeed_AI_Provider_Factory',
+                                'name' => 'TwitchPressPro_AI_Provider_Factory',
                                 'type' => 'factory',
                                 'file' => 'includes/ai-system/ai-provider-factory.php',
                                 'methods' => array('create_provider'),
@@ -70,11 +70,11 @@ class WPSeed_Architecture_Mapper {
                                 'supported_providers' => array('amazonq', 'gemini')
                             ),
                             'usage_tracker' => array(
-                                'name' => 'WPSeed_AI_Usage_Tracker',
+                                'name' => 'TwitchPressPro_AI_Usage_Tracker',
                                 'type' => 'class',
                                 'file' => 'includes/ai-system/ai-usage-tracker.php',
                                 'methods' => array('track_request', 'get_usage_stats'),
-                                'tables' => array('wpseed_ai_usage'),
+                                'tables' => array('twitchpresspro_ai_usage'),
                                 'purpose' => 'Tracks AI API usage and costs'
                             )
                         )
@@ -86,7 +86,7 @@ class WPSeed_Architecture_Mapper {
                         'description' => 'Generic API client architecture',
                         'children' => array(
                             'base_api' => array(
-                                'name' => 'WPSeed_Base_API',
+                                'name' => 'TwitchPressPro_Base_API',
                                 'type' => 'class',
                                 'file' => 'api/base-api.php',
                                 'methods' => array('make_request', 'get', 'post', 'handle_response'),
@@ -94,17 +94,17 @@ class WPSeed_Architecture_Mapper {
                                 'purpose' => 'Base class for all API clients with error handling'
                             ),
                             'api_factory' => array(
-                                'name' => 'WPSeed_API_Factory',
+                                'name' => 'TwitchPressPro_API_Factory',
                                 'type' => 'factory',
                                 'file' => 'api/api-factory.php',
                                 'methods' => array('create'),
-                                'usage_pattern' => '$api = WPSeed_API_Factory::create("provider_name", $args);'
+                                'usage_pattern' => '$api = TwitchPressPro_API_Factory::create("provider_name", $args);'
                             ),
                             'api_logging' => array(
                                 'name' => 'API Logging',
                                 'type' => 'component',
                                 'file' => 'includes/api-logging.php',
-                                'tables' => array('wpseed_api_calls', 'wpseed_api_errors'),
+                                'tables' => array('twitchpresspro_api_calls', 'twitchpresspro_api_errors'),
                                 'purpose' => 'Logs all API requests and responses'
                             )
                         )
@@ -116,7 +116,7 @@ class WPSeed_Architecture_Mapper {
                         'description' => 'Secure REST API endpoints',
                         'children' => array(
                             'rest_controller' => array(
-                                'name' => 'WPSeed_REST_Controller',
+                                'name' => 'TwitchPressPro_REST_Controller',
                                 'type' => 'class',
                                 'file' => 'includes/classes/rest-controller.php',
                                 'methods' => array('register_routes', 'get_items_permissions_check'),
@@ -212,11 +212,11 @@ class WPSeed_Architecture_Mapper {
                         'description' => 'Global object access without globals',
                         'children' => array(
                             'registry' => array(
-                                'name' => 'WPSeed_Object_Registry',
+                                'name' => 'TwitchPressPro_Object_Registry',
                                 'type' => 'class',
                                 'file' => 'includes/classes/object-registry.php',
                                 'methods' => array('add', 'get', 'update_var', 'remove', 'exists'),
-                                'usage_pattern' => 'WPSeed_Object_Registry::add("key", $object);',
+                                'usage_pattern' => 'TwitchPressPro_Object_Registry::add("key", $object);',
                                 'purpose' => 'Store and retrieve objects globally'
                             )
                         )
@@ -228,7 +228,7 @@ class WPSeed_Architecture_Mapper {
                         'description' => 'Cache validation and auto-refresh',
                         'children' => array(
                             'freshness_manager' => array(
-                                'name' => 'WPSeed_Data_Freshness_Manager',
+                                'name' => 'TwitchPressPro_Data_Freshness_Manager',
                                 'type' => 'class',
                                 'file' => 'includes/classes/data-freshness-manager.php',
                                 'methods' => array('validate_freshness', 'ensure_freshness', 'set_fresh_data'),
@@ -244,7 +244,7 @@ class WPSeed_Architecture_Mapper {
                         'description' => 'Detailed decision tracking for debugging',
                         'children' => array(
                             'flow_logger' => array(
-                                'name' => 'WPSeed_Developer_Flow_Logger',
+                                'name' => 'TwitchPressPro_Developer_Flow_Logger',
                                 'type' => 'class',
                                 'file' => 'includes/classes/developer-flow-logger.php',
                                 'methods' => array('start_flow', 'log_decision', 'log_action', 'log_cache', 'end_flow'),

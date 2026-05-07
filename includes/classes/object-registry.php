@@ -4,12 +4,12 @@
  * 
  * Provides object access throughout WordPress without using globals
  * 
- * @package WPSeed
+ * @package TwitchPressPro
  */
 
 defined( 'ABSPATH' ) || die;
 
-class WPSeed_Object_Registry {
+class TwitchPressPro_Object_Registry {
 
     private static $storage = array();
 

@@ -4,12 +4,12 @@
  * 
  * Validates cache freshness and triggers updates when needed
  * 
- * @package WPSeed
+ * @package TwitchPressPro
  */
 
 defined( 'ABSPATH' ) || die;
 
-class WPSeed_Data_Freshness_Manager {
+class TwitchPressPro_Data_Freshness_Manager {
 
     private static $freshness_requirements = array(
         'default' => 3600,      // 1 hour

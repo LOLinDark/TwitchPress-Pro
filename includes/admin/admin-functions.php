@@ -1,10 +1,10 @@
 <?php
 /**
- * WPSeed - Admin Only Functions
+ * TwitchPress Pro - Admin Only Functions
  *
  * @author   Ryan Bayne
  * @category Admin
- * @package  WPSeed/Admin
+ * @package  TwitchPressPro/Admin
  * @since    1.0.0
  */
  
@@ -13,15 +13,15 @@ if ( ! defined( 'ABSPATH' ) ) {
 }
 
 /**
- * Get all WordPress WPSeed screen ids.
+ * Get all WordPress TwitchPress Pro screen ids.
  *
  * @return array
  */
-function wpseed_get_screen_ids() {
+function twitchpresspro_get_screen_ids() {
     $screen_ids = array(
-        'toplevel_page_wpseed',
-        'wpseed_page_wpseed-settings',
+        'toplevel_page_twitchpresspro',
+        'twitchpresspro_page_twitchpresspro-settings',
     );
 
-    return apply_filters( 'wpseed_screen_ids', $screen_ids );
+    return apply_filters( 'twitchpresspro_screen_ids', $screen_ids );
 }

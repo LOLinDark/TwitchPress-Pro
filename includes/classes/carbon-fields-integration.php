@@ -1,8 +1,8 @@
 <?php
 /**
- * WPSeed Carbon Fields Integration
+ * TwitchPress Pro Carbon Fields Integration
  *
- * @package WPSeed
+ * @package TwitchPressPro
  * @version 1.2.0
  */
 
@@ -11,7 +11,7 @@ if (!defined('ABSPATH')) exit;
 use Carbon_Fields\Container;
 use Carbon_Fields\Field;
 
-class WPSeed_Carbon_Fields {
+class TwitchPressPro_Carbon_Fields {
 
     private static $instance = null;
 
@@ -33,7 +33,7 @@ class WPSeed_Carbon_Fields {
 
     public function register_fields() {
         // Hook for custom field registration
-        do_action('wpseed_carbon_fields_register');
+        do_action('twitchpresspro_carbon_fields_register');
     }
 
     /**
@@ -75,5 +75,5 @@ class WPSeed_Carbon_Fields {
 
 // Initialize only after WordPress is loaded
 add_action('init', function() {
-    WPSeed_Carbon_Fields::instance();
+    TwitchPressPro_Carbon_Fields::instance();
 });

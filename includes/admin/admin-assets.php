@@ -1,12 +1,12 @@
 <?php
 /**
- * WPSeed - Load Assets 
+ * TwitchPress Pro - Load Assets 
  *
  * Load admin only js, css, images and fonts. 
  *
  * @author   Ryan Bayne
  * @category Loading
- * @package  WPSeed/Loading
+ * @package  TwitchPressPro/Loading
  * @since    1.0.0
  * @version  1.2.0
  */
@@ -15,12 +15,12 @@ if ( ! defined( 'ABSPATH' ) ) {
     exit;
 }
 
-if ( ! class_exists( 'WPSeed_Admin_Assets' ) ) :
+if ( ! class_exists( 'TwitchPressPro_Admin_Assets' ) ) :
 
 /**
- * WPSeed_Admin_Assets Class.
+ * TwitchPressPro_Admin_Assets Class.
  */
-class WPSeed_Admin_Assets {
+class TwitchPressPro_Admin_Assets {
 
     public function __construct() {
         add_action( 'admin_enqueue_scripts', array( $this, 'admin_styles' ) );
@@ -38,15 +38,15 @@ class WPSeed_Admin_Assets {
         $screen_id      = $screen ? $screen->id : '';
         
         // Register admin styles
-        wp_register_style( 'wpseed_admin_styles', WPSeed()->plugin_url() . '/assets/css/admin.css', array(), WPSEED_VERSION );
-        wp_register_style( 'wpseed_tooltips', WPSeed()->plugin_url() . '/assets/css/tooltips.css', array(), WPSEED_VERSION );
-        wp_register_style( 'wpseed_developer_checklist', WPSeed()->plugin_url() . '/assets/css/developer-checklist.css', array(), WPSEED_VERSION );
+        wp_register_style( 'twitchpresspro_admin_styles', TwitchPressPro()->plugin_url() . '/assets/css/admin.css', array(), TWITCHPRESSPRO_VERSION );
+        wp_register_style( 'twitchpresspro_tooltips', TwitchPressPro()->plugin_url() . '/assets/css/tooltips.css', array(), TWITCHPRESSPRO_VERSION );
+        wp_register_style( 'twitchpresspro_developer_checklist', TwitchPressPro()->plugin_url() . '/assets/css/developer-checklist.css', array(), TWITCHPRESSPRO_VERSION );
 
         // Admin styles for WordPress Seed pages only
-        if ( in_array( $screen_id, wpseed_get_screen_ids() ) ) {
-            wp_enqueue_style( 'wpseed_admin_styles' );
-            wp_enqueue_style( 'wpseed_tooltips' );
-            wp_enqueue_style( 'wpseed_developer_checklist' );
+        if ( in_array( $screen_id, twitchpresspro_get_screen_ids() ) ) {
+            wp_enqueue_style( 'twitchpresspro_admin_styles' );
+            wp_enqueue_style( 'twitchpresspro_tooltips' );
+            wp_enqueue_style( 'twitchpresspro_developer_checklist' );
         }
     }
 

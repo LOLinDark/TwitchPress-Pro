@@ -2,7 +2,7 @@
 /**
  * WP-CLI Commands
  *
- * @package WPSeed/CLI
+ * @package TwitchPressPro/CLI
  * @version 1.0.0
  */
 
@@ -14,20 +14,20 @@ if (!class_exists('WP_CLI')) {
     return;
 }
 
-class WPSeed_CLI_Commands {
+class TwitchPressPro_CLI_Commands {
     
     /**
      * Get plugin info
      *
      * ## EXAMPLES
      *
-     *     wp wpseed info
+    *     wp twitchpresspro info
      *
      * @when after_wp_load
      */
     public function info($args, $assoc_args) {
-        WP_CLI::line('WPSeed Plugin Information:');
-        WP_CLI::line('Version: ' . WPSEED_VERSION);
+        WP_CLI::line('TwitchPress Pro Plugin Information:');
+        WP_CLI::line('Version: ' . TWITCHPRESSPRO_VERSION);
         WP_CLI::line('Status: Active');
     }
     

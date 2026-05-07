@@ -1,10 +1,10 @@
 <?php
 /**
- * WPSeed Extension Installer
+ * TwitchPress Pro Extension Installer
  *
  * Handles downloading and installing extensions from remote servers
  *
- * @package WPSeed/Classes
+ * @package TwitchPressPro/Classes
  * @version 1.2.0
  */
 
@@ -13,9 +13,9 @@ if ( ! defined( 'ABSPATH' ) ) {
 }
 
 /**
- * WPSeed_Extension_Installer Class
+ * TwitchPressPro_Extension_Installer Class
  */
-class WPSeed_Extension_Installer {
+class TwitchPressPro_Extension_Installer {
 
     /**
      * Server URL
@@ -29,14 +29,14 @@ class WPSeed_Extension_Installer {
         $this->server_url = trailingslashit( $server_url );
         
         add_action( 'admin_init', array( $this, 'handle_install' ) );
-        add_action( 'wp_ajax_wpseed_install_extension', array( $this, 'ajax_install_extension' ) );
+        add_action( 'wp_ajax_twitchpresspro_install_extension', array( $this, 'ajax_install_extension' ) );
     }
 
     /**
      * Get available extensions
      */
     public function get_extensions( $license_key = '' ) {
-        $response = wp_remote_get( $this->server_url . 'wp-json/wpseed-extensions/v1/list', array(
+        $response = wp_remote_get( $this->server_url . 'wp-json/twitchpresspro-extensions/v1/list', array(
             'body' => array(
                 'license_key' => $license_key,
             ),

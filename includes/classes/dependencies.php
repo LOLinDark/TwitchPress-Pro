@@ -2,7 +2,7 @@
 /**
  * Plugin Dependency Checker
  *
- * @package WPSeed/Dependencies
+ * @package TwitchPressPro/Dependencies
  * @version 1.0.0
  */
 
@@ -10,7 +10,7 @@ if (!defined('ABSPATH')) {
     exit;
 }
 
-class WPSeed_Dependencies {
+class TwitchPressPro_Dependencies {
     
     private $dependencies = array();
     
@@ -33,7 +33,7 @@ class WPSeed_Dependencies {
                     echo '<div class="error"><p>';
                     echo wp_kses_post(sprintf(
                         /* translators: %s: Required plugin name */
-                        __('WPSeed requires %s to be installed and activated.', 'wpseed'),
+                        __('TwitchPress Pro requires %s to be installed and activated.', 'twitchpress-pro'),
                         '<strong>' . esc_html($dependency['name']) . '</strong>'
                     ));
                     echo '</p></div>';
@@ -43,4 +43,4 @@ class WPSeed_Dependencies {
     }
 }
 
-return new WPSeed_Dependencies();
+return new TwitchPressPro_Dependencies();

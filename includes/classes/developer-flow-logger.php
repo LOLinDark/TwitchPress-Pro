@@ -4,18 +4,18 @@
  * 
  * Detailed decision tracking for debugging
  * 
- * @package WPSeed
+ * @package TwitchPressPro
  */
 
 defined( 'ABSPATH' ) || die;
 
-class WPSeed_Developer_Flow_Logger {
+class TwitchPressPro_Developer_Flow_Logger {
     
     private static $flow_steps = array();
     private static $current_context = '';
     
     public static function start_flow( $context, $description = '' ) {
-        if ( ! wpseed_is_developer_mode() ) {
+        if ( ! twitchpresspro_is_developer_mode() ) {
             return;
         }
         
@@ -25,7 +25,7 @@ class WPSeed_Developer_Flow_Logger {
     }
     
     public static function log_decision( $decision, $result, $reason = '', $data = array() ) {
-        if ( ! wpseed_is_developer_mode() ) {
+        if ( ! twitchpresspro_is_developer_mode() ) {
             return;
         }
         
@@ -37,7 +37,7 @@ class WPSeed_Developer_Flow_Logger {
     }
     
     public static function log_action( $action, $details = '', $data = array() ) {
-        if ( ! wpseed_is_developer_mode() ) {
+        if ( ! twitchpresspro_is_developer_mode() ) {
             return;
         }
         
@@ -45,7 +45,7 @@ class WPSeed_Developer_Flow_Logger {
     }
     
     public static function log_cache( $operation, $key, $result, $data = array() ) {
-        if ( ! wpseed_is_developer_mode() ) {
+        if ( ! twitchpresspro_is_developer_mode() ) {
             return;
         }
         
@@ -57,7 +57,7 @@ class WPSeed_Developer_Flow_Logger {
     }
     
     public static function end_flow( $final_result = '', $error = null ) {
-        if ( ! wpseed_is_developer_mode() ) {
+        if ( ! twitchpresspro_is_developer_mode() ) {
             return;
         }
         

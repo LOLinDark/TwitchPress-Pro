@@ -2,7 +2,7 @@
 /**
  * Example REST API Endpoint
  *
- * @package WPSeed/API
+ * @package TwitchPressPro/API
  * @version 1.0.0
  */
 
@@ -10,7 +10,7 @@ if (!defined('ABSPATH')) {
     exit;
 }
 
-class WPSeed_REST_Example_Controller extends \WPSeed\API\REST_Controller {
+class TwitchPressPro_REST_Example_Controller extends \TwitchPressPro\API\REST_Controller {
     
     protected $rest_base = 'example';
     
@@ -27,7 +27,7 @@ class WPSeed_REST_Example_Controller extends \WPSeed\API\REST_Controller {
     public function get_items($request) {
         return rest_ensure_response(array(
             'status' => 'success',
-            'data'   => array('message' => 'WPSeed REST API is working!')
+            'data'   => array('message' => 'TwitchPress Pro REST API is working!')
         ));
     }
 }

@@ -1,14 +1,14 @@
 <?php
 /**
- * WPSeed Admin - Debugging Class
+ * TwitchPress Pro Admin - Debugging Class
  *
  * Including this class starts debugging. The level
  * and depth of debugging depends on configuration.
  *
- * @class    WPSeed_Debug
+ * @class    TwitchPressPro_Debug
  * @author   Ryan Bayne
  * @category Admin
- * @package  WPSeed/Admin
+ * @package  TwitchPressPro/Admin
  * @version  2.0.0
  */
 
@@ -16,9 +16,9 @@ if ( ! defined( 'ABSPATH' ) ) {
     exit; // Exit if accessed directly
 }
 
-if( !class_exists( 'WPSeed_Debug' ) ) :
+if( !class_exists( 'TwitchPressPro_Debug' ) ) :
 
-class WPSeed_Debug {
+class TwitchPressPro_Debug {
 
     /**
      * Activate database error display for the current request.
@@ -35,7 +35,7 @@ class WPSeed_Debug {
      * @return  void
      */
     public function debugmode() {
-        if ( wpseed_is_background_process() ) {
+        if ( twitchpresspro_is_background_process() ) {
             return;
         }
 

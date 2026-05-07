@@ -1,12 +1,12 @@
 <?php
 /**
- * WPSeed - Load Frontend Scripts
+ * TwitchPress Pro - Load Frontend Scripts
  *
  * Register and queue scripts, css and filters that are not used globally. 
  * 
  * @author   Ryan Bayne
  * @category Scripts
- * @package  WPSeed/Core
+ * @package  TwitchPressPro/Core
  * @since    1.0.0
  */
  
@@ -14,27 +14,27 @@ if ( ! defined( 'ABSPATH' ) ) {
     exit;
 }
 
-if( !class_exists( 'WPSeed_Frontend_Scripts' ) ) : 
+if( !class_exists( 'TwitchPressPro_Frontend_Scripts' ) ) : 
 
 /**
- * WPSeed_Frontend_Scripts Class.
+ * TwitchPressPro_Frontend_Scripts Class.
  */
-class WPSeed_Frontend_Scripts {
+class TwitchPressPro_Frontend_Scripts {
                                             
     /**
-     * Contains an array of script handles registered by WPSeed.
+    * Contains an array of script handles registered by TwitchPress Pro.
      * @var array
      */
     private static $scripts = array();
 
     /**
-     * Contains an array of script handles registered by WPSeed.
+    * Contains an array of script handles registered by TwitchPress Pro.
      * @var array
      */
     private static $styles = array();
 
     /**
-     * Contains an array of script handles localized by WPSeed.
+    * Contains an array of script handles localized by TwitchPress Pro.
      * @var array
      */
     private static $wp_localize_scripts = array();
